@@ -21,7 +21,7 @@ export const LogoMedallion = ({ size = "h-40 w-40", className = "" }) => (
   <div className={`relative ${className}`}>
     <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(223,190,130,0.45)_0%,rgba(223,190,130,0.12)_45%,transparent_70%)] blur-xl" aria-hidden="true" />
     <div className={`relative ${size} overflow-hidden rounded-full border border-[#DFBE82]/60 bg-[#0b0b0c] shadow-[0_0_50px_rgba(223,190,130,0.35),inset_0_0_25px_rgba(0,0,0,0.8)]`} data-testid="logo-medallion">
-      <Logo className="h-full w-full scale-[0.92]" />
+      <img src="/assets/logo-mark.webp" alt="Hermanos" className="absolute inset-0 m-auto h-[72%] w-[72%] object-contain" />
     </div>
   </div>
 );

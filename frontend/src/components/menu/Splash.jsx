@@ -25,9 +25,9 @@ export const Splash = ({ heroImage, onEnter }) => (
       <p className="hm-rise mt-6 font-cinzel text-xs tracking-[0.4em] text-[#DFBE82]/80" style={{ animationDelay: "120ms" }}>
         GIUGLIANO IN CAMPANIA
       </p>
-      <h1 className="hm-rise mt-3 font-cinzel text-4xl font-semibold leading-tight sm:text-5xl" style={{ animationDelay: "200ms" }} data-testid="splash-title">
-        <span className="text-gold-gradient">HERMANOS</span>
-        <span className="mt-1 block text-lg tracking-[0.3em] text-[#F6F4EE] sm:text-xl">RISTOPUB &amp; GRILL</span>
+      <h1 className="hm-rise mt-4" style={{ animationDelay: "200ms" }} data-testid="splash-title">
+        <span className="sr-only">Hermanos Ristopub &amp; Grill</span>
+        <img src="/assets/logo-text.webp" alt="" aria-hidden="true" className="mx-auto w-[78vw] max-w-[340px] object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)]" />
       </h1>
       <GreenLines className="hm-rise mt-5 h-8 w-64" />
       <GreenLines className="-mt-3 h-6 w-48 opacity-80" />
