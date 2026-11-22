@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Drawer, DrawerContent, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
 import { MessageCircle, Info as InfoIcon, CheckCircle2 } from "lucide-react";
 
@@ -45,7 +45,12 @@ export const BookingSheet = ({ open, onOpenChange, whatsapp }) => {
   const [f, setF] = useState(EMPTY);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const errRef = useRef(null);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  useEffect(() => {
+    if (error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
 
   const submit = (e) => {
     e.preventDefault();
@@ -124,7 +129,7 @@ export const BookingSheet = ({ open, onOpenChange, whatsapp }) => {
                 <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#79D2A6]" />
                 La richiesta sarà confermata dal locale tramite WhatsApp. Fino alla conferma il tavolo non è riservato.
               </div>
-              {error && <p className="text-sm text-[#F28B82]" data-testid="booking-error">{error}</p>}
+              {error && <p ref={errRef} className="text-sm text-[#F28B82]" data-testid="booking-error">{error}</p>}
               <button
                 type="submit"
                 data-testid="booking-submit-button"

@@ -79,7 +79,7 @@ DEFAULT_SETTINGS = {
 # ---------- Models ----------
 class Variant(BaseModel):
     label: str
-    price: float
+    price: float = Field(ge=0)
 
 
 class CategoryIn(BaseModel):
@@ -99,7 +99,7 @@ class DishIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     description: str = ""
     ingredients: List[str] = []
-    price: Optional[float] = None
+    price: Optional[float] = Field(None, ge=0)
     price_note: str = ""
     variants: List[Variant] = []
     section: str = ""

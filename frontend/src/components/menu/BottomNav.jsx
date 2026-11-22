@@ -18,7 +18,7 @@ export const BottomNav = ({ active, onMenu, onCategories, onBook, onReviews, onI
   <nav
     data-testid="bottom-nav"
     className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#DFBE82]/20 bg-[#0B0C0E]/95 shadow-[0_-10px_30px_rgba(0,0,0,0.8)] backdrop-blur-xl md:bottom-4 md:mx-auto md:max-w-xl md:rounded-full md:border"
-    style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+    style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)", pointerEvents: "auto" }}
   >
     <div className="mx-auto grid h-[var(--nav-h)] max-w-xl grid-cols-5 items-center px-2">
       <Item id="menu" label="MENÙ" Icon={Menu} active={active === "menu"} onClick={onMenu} />

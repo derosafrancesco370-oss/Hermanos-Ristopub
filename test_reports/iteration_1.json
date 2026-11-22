@@ -1,0 +1,42 @@
+{
+  "summary": "First full run of HERMANOS QR menu, backend and frontend. Backend: 15/15 pytest pass (public menu 10 cats/141 dishes, settings defaults, reviews, admin auth with 401 on bad password or token, dish CRUD/reorder/visibility, category CRUD/reorder/delete-guard, reviews, settings update+restore, image upload/serve, non-image rejection). Frontend at mobile 390x844 and desktop 1920x800 checked every requested flow: splash and SCOPRI IL MENÙ; nav fixed while scrolling and with drawers open; menu bottom padding; pills scroll and highlight; scroll-spy (BIRRE active at bottom); CATEGORIE sheet from reviews/info switches to menu and scrolls to the section; dish detail drawer; search (pistacchio: 7 results incl. Crocchè Lejenda and Gringos; genovese: Ziti alla Genovese; empty state; clear brings back pills); booking validation (empty fields, bad phone) and window.open intercepted URL; 'non è ancora confermata' screen; reviews empty state and Google link; exact social URLs; admin wrong and right password; TEST_Piatto in Antipasti at 9,50 with NOVITÀ and a jpg photo shown on the public card, price edited to 10,50, photo removed, reorder up/down, deleted; TEST_Cat create/reorder/delete; TEST_ review shown publicly then deleted; settings address/hours shown in Info with Google map embed and directions, then put back to empty; QR target = origin + '/', 1024 canvas, PNG download. All requested features work. Only minor UX issues found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/upload", "issue": "Uploaded images are never cleaned up: removing a photo or deleting a dish leaves the file in storage and in the db.files record. No delete endpoint exists. The 2 test uploads from this run are still stored."},
+      {"endpoint": "POST/PUT /api/admin/dishes", "issue": "Price and variant price have no lower bound: a negative price is accepted (no ge=0 on the Pydantic model)."},
+      {"endpoint": "PUT /api/admin/settings", "issue": "Replaces the whole settings document. A partial body sets the missing fields to empty strings (the frontend always sends everything, so no bug today)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BottomNav while a Drawer is open", "issue": "The nav is visible but cannot be tapped while the dish detail, CATEGORIE or PRENOTA drawer is open. Radix/vaul sets body pointer-events:none and the nav inherits it, so the tap falls through to the drawer and nothing happens. Fix: give the nav pointer-events:auto, and close the open sheet when a nav item is tapped.", "selector": "[data-testid=bottom-nav]", "priority": "MEDIUM"},
+      {"component": "BookingSheet", "issue": "When the drawer first opens, INVIA RICHIESTA is half hidden behind the bottom nav (mobile: button y=753 vs nav top 767; desktop 1920x800: y=712 vs 706). The validation error under the info note is also behind the nav, so a user tapping submit may not see it. The button is reachable once the drawer is scrolled (pb-nav works). Consider a sticky submit, or scrolling the error into view.", "selector": "[data-testid=booking-submit-button], [data-testid=booking-error]", "priority": "LOW"},
+      {"component": "Search results", "issue": "Duplicate data-testid values: 3 dishes named 'Crema di Pistacchio' in different categories all get search-result-crema-di-pistacchio. Same risk for dish-card-<slug>. Consider adding the id.", "selector": "[data-testid=search-result-crema-di-pistacchio]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin DishForm", "issues": ["The price field is pre-filled as '9.5' (raw float) instead of the Italian '9,50' when editing."]},
+      {"screen": "Desktop menu header", "issues": ["The category pill bar is cut off at the right edge (BIRRE is partly hidden) with no fade or scroll hint at 1920px."]},
+      {"screen": "Booking form", "issues": ["Uses the browser's native date/time pickers (fine on mobile, plain on desktop)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_hermanos_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Make the bottom nav usable while drawers are open (pointer-events:auto on the nav; nav handlers close the current sheet)",
+    "Keep the booking submit button and error visible above the nav when the drawer opens (sticky footer or auto-scroll to the error)",
+    "Optional: add ge=0 validation to dish and variant prices; format the admin price field with a comma; clean up orphaned uploaded files"
+  ],
+  "critical_code_review_comments": [
+    "server.py: the login lockout (_failed) is in-memory per process. It resets on restart and is not shared across workers. Acceptable for a single instance.",
+    "server.py: the reorder endpoints run N sequential update_one calls. Fine at this scale; bulk_write would be cleaner.",
+    "DishForm: a variant row with a price but no label is silently dropped on save.",
+    "BookingSheet: the phone regex accepts strings like '+.....' (6 punctuation characters)."
+  ],
+  "updated_files": ["/app/backend/tests/test_hermanos_api.py"],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "seed_data_creation": "None. All TEST_ records (TEST_Piatto, TEST_Cat, TEST_ApiPiatto, TEST_ApiCat, TEST_inCat, TEST_ reviews) were deleted by id. Settings put back to empty address/hours (checked via GET /api/settings). Antipasti order checked against the seed. Still left: 2 orphaned test image files in storage/db.files (no delete API).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && export REACT_APP_BACKEND_URL=... && pytest tests/test_hermanos_api.py (xdist is set in pytest.ini). Admin password is in /app/memory/test_credentials.md; use only one wrong attempt (5 per IP = 15 min lockout). Booking: override window.open with page.evaluate after load (add_init_script does not run on the first navigation in this tool). The admin dish row testid is admin-dish-<slug>; up/down buttons are admin-dish-up-<index>. Admin delete uses window.confirm, so accept the dialog."
+}

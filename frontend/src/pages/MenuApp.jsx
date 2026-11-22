@@ -87,8 +87,14 @@ export default function MenuApp() {
     return undefined;
   }, [pendingCat, view, searching]);
 
+  const openSheet = (s) => {
+    setDish(null);
+    setSheet(s);
+  };
+
   const go = (v) => {
     setSheet(null);
+    setDish(null);
     setView(v);
     window.scrollTo({ top: 0 });
   };
@@ -114,7 +120,7 @@ export default function MenuApp() {
               </button>
               <SearchInput value={query} onChange={setQuery} />
             </div>
-            <div className="mx-auto max-w-6xl">
+            <div className="relative mx-auto max-w-6xl after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-10 after:bg-gradient-to-l after:from-[#08090A] after:to-transparent">
               {!searching && <CategoryBar categories={visibleCats} active={activeCat} onSelect={scrollToCat} />}
               {searching && <div className="h-3" />}
             </div>
@@ -141,8 +147,8 @@ export default function MenuApp() {
       <BottomNav
         active={navActive}
         onMenu={() => { setQuery(""); go("menu"); }}
-        onCategories={() => setSheet("categories")}
-        onBook={() => setSheet("booking")}
+        onCategories={() => openSheet("categories")}
+        onBook={() => openSheet("booking")}
         onReviews={() => go("reviews")}
         onInfo={() => go("info")}
       />
