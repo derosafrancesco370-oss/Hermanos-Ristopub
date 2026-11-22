@@ -1,0 +1,351 @@
+{
+  "project_name": "HERMANOS RISTOPUB & GRILL - Digital QR Menu",
+  "app_type": "mobile_web_app",
+  "target_audience": "Diners, meat lovers, craft beer enthusiasts and patrons of Hermanos Ristopub & Grill in Giugliano in Campania looking for an Italian digital luxury menu experience inspired by Leggimenu.it UX",
+  "language": "it",
+  "design_archetype": "ARCHETYPE 5: LUXURY (Dark Luxury - Steakhouse & Pub Noblesse)",
+  "emotional_tone": "Warm, conviviale, carnale, raffinato, notturno e prestigioso. Sapore di brace, ottone antico e accoglienza campana.",
+  "theme": "dark",
+  "colors": {
+    "background_deep": "#08090A",
+    "background_anthracite": "#111315",
+    "background_card": "#16191C",
+    "background_elevated": "#1C2024",
+    "gold_champagne": "#DFBE82",
+    "gold_antique": "#C2955B",
+    "gold_glow": "rgba(223, 190, 130, 0.25)",
+    "forest_green_accent": "#1E382B",
+    "forest_green_line": "rgba(38, 77, 58, 0.45)",
+    "text_ivory": "#F6F4EE",
+    "text_muted": "#A2A7AD",
+    "text_faint": "#636A73",
+    "border_gold_subtle": "rgba(223, 190, 130, 0.20)",
+    "border_gold_prominent": "rgba(223, 190, 130, 0.45)",
+    "tag_bestseller": {
+      "bg": "#2B1D0E",
+      "text": "#F3C579",
+      "border": "#85581F"
+    },
+    "tag_novita": {
+      "bg": "#12261C",
+      "text": "#79D2A6",
+      "border": "#1E543B"
+    },
+    "tag_piccante": {
+      "bg": "#2C1214",
+      "text": "#F28B82",
+      "border": "#6E2328"
+    },
+    "tag_consigliato": {
+      "bg": "#19222E",
+      "text": "#8CB8E8",
+      "border": "#284A6E"
+    }
+  },
+  "typography": {
+    "font_family_headings": "'Playfair Display', 'Cormorant Garamond', serif",
+    "font_family_body": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+    "font_family_accent": "'Cinzel', 'Playfair Display', serif",
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-serif tracking-tight leading-tight",
+      "h2": "text-2xl sm:text-3xl font-serif tracking-tight text-[#F6F4EE]",
+      "h3": "text-xl sm:text-2xl font-serif text-[#DFBE82]",
+      "h4": "text-lg font-semibold tracking-wide",
+      "body": "text-sm sm:text-base text-[#F6F4EE]/90 leading-relaxed font-sans",
+      "caption": "text-xs tracking-[0.18em] uppercase text-[#A2A7AD]",
+      "price": "text-lg sm:text-xl font-serif font-bold text-[#DFBE82]"
+    }
+  },
+  "logo_branding": {
+    "restaurant_name": "HERMANOS RISTOPUB & GRILL",
+    "location": "Giugliano in Campania (NA)",
+    "tagline": "Grill, Sapore & Convivialità a Giugliano",
+    "badges": [
+      "CARNE ALLA BRACE",
+      "BURGER & CRAFT BEER",
+      "CANTI AMMESSI"
+    ],
+    "symbol_description": "Due braccia stilizzate che incrociano una sfida di braccio di ferro formando una lettera 'A' monumentale e trionfale racchiusa in cerchio dorato con stemma geometrico e sinuose foglie d'alloro/verde bosco. Logo gold su sfondo deep black."
+  },
+  "image_urls": {
+    "hero_grill_splash": "https://images.unsplash.com/photo-1614119068601-483274e9dcb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxncmlsbGVkJTIwc3RlYWslMjBmbGFtZXMlMjBiYXJiZWN1ZSUyMGx1eHVyeXxlbnwwfHx8fDE3OTUzNTE0MDJ8MA&ixlib=rb-4.1.0&q=85",
+    "hero_grill_secondary": "https://images.unsplash.com/photo-1558030137-a56c1b004fa3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHw0fHxncmlsbGVkJTIwc3RlYWslMjBmbGFtZXMlMjBiYXJiZWN1ZSUyMGx1eHVyeXxlbnwwfHx8fDE3OTUzNTE0MDJ8MA&ixlib=rb-4.1.0&q=85",
+    "dish_placeholder_policy": "NO stock photos used as fake dish images. Use elegant empty luxury placeholders: dark charcoal frame (#121417) with thin gold border (border-[#DFBE82]/20), subtle dark mesh/grid, gold embossed cloche/grill icon, and label 'Foto in arrivo dallo chef' or allow custom uploads in admin."
+  },
+  "layout_and_navigation": {
+    "mobile_container": "max-w-md mx-auto min-h-screen bg-[#08090A] text-[#F6F4EE] relative pb-28 selection:bg-[#C2955B]/30",
+    "fixed_bottom_nav": {
+      "height": "h-20 pb-safe",
+      "style": "fixed bottom-0 left-0 right-0 z-50 bg-[#0E1012]/95 backdrop-blur-xl border-t border-[#DFBE82]/20 max-w-md mx-auto shadow-[0_-10px_30px_rgba(0,0,0,0.8)]",
+      "items": [
+        {
+          "id": "menu",
+          "label": "MENÙ",
+          "icon": "UtensilsCrossed or Menu",
+          "data_testid": "nav-item-menu"
+        },
+        {
+          "id": "categorie",
+          "label": "CATEGORIE",
+          "icon": "LayoutGrid",
+          "data_testid": "nav-item-categorie",
+          "behavior": "Apre il Category Sheet / Bottom Drawer per navigare istantaneamente le sezioni"
+        },
+        {
+          "id": "prenota",
+          "label": "PRENOTA",
+          "icon": "CalendarCheck",
+          "data_testid": "nav-item-prenota",
+          "is_central_button": true,
+          "style": "W-14 h-14 -mt-5 rounded-full bg-gradient-to-tr from-[#A67838] via-[#DFBE82] to-[#F1D8A7] text-[#08090A] flex flex-col items-center justify-center font-bold shadow-[0_4px_20px_rgba(223,190,130,0.45)] border-2 border-[#08090A] active:scale-95 transition-transform"
+        },
+        {
+          "id": "recensioni",
+          "label": "RECENSIONI",
+          "icon": "Star",
+          "data_testid": "nav-item-recensioni"
+        },
+        {
+          "id": "info",
+          "label": "INFO",
+          "icon": "Info",
+          "data_testid": "nav-item-info"
+        }
+      ]
+    },
+    "category_pill_bar": {
+      "style": "sticky top-14 z-30 bg-[#08090A]/95 backdrop-blur-md py-3 px-4 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#DFBE82]/10",
+      "pill_inactive": "px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold whitespace-nowrap bg-[#121417] text-[#F6F4EE]/70 border border-[#DFBE82]/20 hover:border-[#DFBE82]/40 transition-colors",
+      "pill_active": "px-4 py-2 rounded-full text-xs uppercase tracking-wider font-bold whitespace-nowrap bg-gradient-to-r from-[#1E251F] to-[#121A15] text-[#DFBE82] border border-[#DFBE82] shadow-[0_0_12px_rgba(223,190,130,0.2)]"
+    }
+  },
+  "menu_structure_categories": [
+    {
+      "id": "taglieri-sfizi",
+      "name": "I Taglieri & Sfizi dei Fratelli",
+      "short_name": "Antipasti",
+      "icon": "Flame",
+      "description": "Selezioni di salumi irpini, formaggi campani e fritti artigianali al profumo di brace."
+    },
+    {
+      "id": "tagli-brace",
+      "name": "I Tagli Pregiati alla Brace",
+      "short_name": "Alla Brace",
+      "icon": "Beef",
+      "description": "Fiorentine, Tomahawk, Picanha e Costate frollate a vista e cotte su carboni ardenti di faggio."
+    },
+    {
+      "id": "hermanos-burger",
+      "name": "Hermanos Gourmet Burgers",
+      "short_name": "Burgers",
+      "icon": "Sandwich",
+      "description": "Bun brioche dorato artigianale, 200g manzo selezionato e salse fatte in casa."
+    },
+    {
+      "id": "contorni-patate",
+      "name": "Contorni del Casale & Patate Rustiche",
+      "short_name": "Contorni",
+      "icon": "Salad",
+      "description": "Verdure grigliate all'aglio orsino e patate campane con buccia alle spezie."
+    },
+    {
+      "id": "birre-artigianali",
+      "name": "Craft Beers & Spine di Carattere",
+      "short_name": "Birre",
+      "icon": "Beer",
+      "description": "Ipa, Stout, Bionde belghe e artigianali campane selezionate per esaltare la carne."
+    },
+    {
+      "id": "dolci-cantina",
+      "name": "Dolci della Casa & Amari Campani",
+      "short_name": "Dolci & Amari",
+      "icon": "CakeSlice",
+      "description": "Tiramisù al liquore strega, cheesecake al pistacchio di Bronte e rinfrescanti amari alle erbe."
+    }
+  ],
+  "sample_dishes_data": [
+    {
+      "id": "d1",
+      "category_id": "tagli-brace",
+      "name": "Tomahawk Prime 'El Gigante'",
+      "price": "52.00 €",
+      "unit": "al kg ca. 1.2kg",
+      "description": "Taglio regale con lungo osso scalzato, frollatura dry-aged 45 giorni, servito con sale maldon affumicato e burro alle erbe aromatiche.",
+      "ingredients": ["Costata di manzo Black Angus", "Sale Maldon affumicato", "Burro al rosmarino", "Olio EVO Colline Salernitane"],
+      "allergens": ["Lattosio"],
+      "tags": ["BEST SELLER", "CONSIGLIATO"],
+      "has_photo": false,
+      "image_url": ""
+    },
+    {
+      "id": "d2",
+      "category_id": "tagli-brace",
+      "name": "Picanha alla Spada Hermanos",
+      "price": "24.00 €",
+      "unit": "porzione 350g",
+      "description": "Tranci di codone di manzo con generoso strato di grasso caramellato alla brace viva, servita con chimichurri napoletano.",
+      "ingredients": ["Manzo Selezione Hermanos", "Grano di sale grosso", "Olio EVO", "Salsa Chimichurri all'origano selvatico"],
+      "allergens": [],
+      "tags": ["BEST SELLER"],
+      "has_photo": false,
+      "image_url": ""
+    },
+    {
+      "id": "d3",
+      "category_id": "hermanos-burger",
+      "name": "Burger 'Il Vesuviano Ardente'",
+      "price": "16.50 €",
+      "unit": "con patate incluse",
+      "description": "Doppio patty di scottona 2x100g, provola affumicata di Agerola fusa, crema di nduja calabrese, cipolla caramellata al Taurasi e bacon croccante.",
+      "ingredients": ["Scottona campana", "Bun artigianale al sesamo", "Provola di Agerola", "Nduja", "Bacon", "Cipolla di Tropea al Taurasi"],
+      "allergens": ["Glutine", "Lattosio", "Semi di sesamo"],
+      "tags": ["PICCANTE", "NOVITÀ"],
+      "has_photo": false,
+      "image_url": ""
+    },
+    {
+      "id": "d4",
+      "category_id": "taglieri-sfizi",
+      "name": "Gran Tagliere dei Fratelli 'Canti Ammessi'",
+      "price": "22.00 €",
+      "unit": "consigliato per 2 persone",
+      "description": "Prosciutto di Parma 24 mesi, capocollo di Martina Franca, caciocavallo podolico alla piastra, polpettine di chianina fritte e bruschette all'aglio con stracciata.",
+      "ingredients": ["Salumi e formaggi DOP", "Carne chianina", "Pane cafone cotto a legna"],
+      "allergens": ["Glutine", "Lattosio"],
+      "tags": ["BEST SELLER", "CONSIGLIATO"],
+      "has_photo": false,
+      "image_url": ""
+    },
+    {
+      "id": "d5",
+      "category_id": "birre-artigianali",
+      "name": "Hermanos Amber Ale 7.2°",
+      "price": "7.50 €",
+      "unit": "bottiglia 0.50L",
+      "description": "Birra ambrata doppio malto prodotta per noi in microbirrificio campano: note tostate di caramello e finale luppolato persistente, perfetta con tagli grassi.",
+      "ingredients": ["Malti d'orzo selezionati", "Luppolo", "Acqua di sorgente", "Lieviti"],
+      "allergens": ["Glutine"],
+      "tags": ["CONSIGLIATO"],
+      "has_photo": false,
+      "image_url": ""
+    },
+    {
+      "id": "d6",
+      "category_id": "dolci-cantina",
+      "name": "Tiramisù Sbriciolato allo Strega & Cioccolato Fondente",
+      "price": "7.00 €",
+      "unit": "al vasetto",
+      "description": "Crema soffice al mascarpone artigianale, savoiardi imbevuti di espresso napoletano e gocce di Liquore Strega di Benevento.",
+      "ingredients": ["Mascarpone", "Caffè", "Uova", "Liquore Strega", "Cioccolato 70%"],
+      "allergens": ["Glutine", "Uova", "Lattosio"],
+      "tags": ["NOVITÀ"],
+      "has_photo": false,
+      "image_url": ""
+    }
+  ],
+  "components_specification": {
+    "splash_screen": {
+      "component_path": "/app/frontend/src/components/HermanosSplash.js",
+      "features": [
+        "Sfondo con foto brace ardente overlay scuro 45% + vignette",
+        "Logo araldico oro HERMANOS RISTOPUB & GRILL con braccia incrociate arm-wrestling che formano la A",
+        "Sottotitolo 'Grill, Sapore & Convivialità a Giugliano'",
+        "Tre badge curati: [CARNE ALLA BRACE] [BURGER & CRAFT BEER] [CANTI AMMESSI]",
+        "Pulsante primario oro lucido 'SCOPRI IL MENÙ' con data-testid='splash-cta-scopri-menu'",
+        "Indicatore orario odierno 'Aperto stasera dalle 19:30' con pulse verde smeraldo"
+      ]
+    },
+    "dish_card": {
+      "component_path": "/app/frontend/src/components/DishCard.js",
+      "features": [
+        "Empty luxury placeholder frame con bordino dorato, pattern geometrico scuro e icona cloche/grill per foto mancanti (rispetta user_choices: 'Dish photo placeholders should be empty placeholders (no stock photos)')",
+        "Etichette tags colorate: BEST SELLER, NOVITÀ, PICCANTE, CONSIGLIATO con bordi e colori dedicati",
+        "Titolo in font serif con accento color avorio/oro",
+        "Prezzo evidenziato in gold champagne su fondo scuro",
+        "Estratto ingredienti e allergeni con icone o pillole eleganti",
+        "Tap to open Drawer/Sheet dettagli completo (descrizione estesa, pairing consigliato, pulsante 'Mostra al cameriere' o 'Aggiungi ai preferiti')"
+      ]
+    },
+    "dish_detail_sheet": {
+      "component_path": "/app/frontend/src/components/DishDetailSheet.js",
+      "features": [
+        "Apertura dal basso con Vaul Drawer o Radix Dialog",
+        "Header con nome e prezzo in evidenza",
+        "Lista ingredienti analitica",
+        "Box allergeni ufficiali con avviso HACCP in italiano",
+        "Sezione 'Perfetto da abbinare con' (es. birra consigliata)",
+        "Pulsante 'Ordina al tavolo / Salva nota'"
+      ]
+    },
+    "category_sheet": {
+      "component_path": "/app/frontend/src/components/CategorySheet.js",
+      "features": [
+        "Apertura tramite pulsante CATEGORIE della bottom nav",
+        "Griglia 2 colonne con tessere scure, bordi oro e icone tematiche",
+        "Contatore piatti per categoria (es. '8 piatti')",
+        "Tap per saltare istantaneamente alla categoria con scroll smooth"
+      ]
+    },
+    "booking_modal": {
+      "component_path": "/app/frontend/src/components/BookingWhatsAppModal.js",
+      "features": [
+        "Apertura con pulsante dorato centrale PRENOTA",
+        "Campi: Nome & Cognome, Data, Orario (pranzo/cena), Numero Ospiti, Note intolleranze o compleanni",
+        "Pulsante di invio 'PRENOTA SU WHATSAPP' che genera link precompilato wa.me con testo formattato in italiano",
+        "Numero WhatsApp default configurabile per Hermanos (+39 081 1234567 / configurabile in admin)"
+      ]
+    },
+    "reviews_section": {
+      "component_path": "/app/frontend/src/components/ReviewsSection.js",
+      "features": [
+        "Titolo 'LE VOSTRE RECENSIONI' con stelle dorate (media 4.9/5)",
+        "Elenco recensioni autentiche clienti su carne, atmosfera conviviale e canti",
+        "Pulsante 'LASCIA UNA RECENSIONE' che apre form interno o reindirizza a Google Reviews",
+        "Modal per lasciare una nuova recensione con valutazione in stelle oro e nome"
+      ]
+    },
+    "info_contacts_section": {
+      "component_path": "/app/frontend/src/components/InfoSection.js",
+      "features": [
+        "Indirizzo: Via San Francesco a Patria / Corso Campano, Giugliano in Campania (NA)",
+        "Mappa interattiva / Google Maps embedded stilizzata scura",
+        "Orari di apertura dettagliati (Martedì - Domenica 19:30 - 01:00, Domenica anche pranzo 12:30 - 16:00, Lunedì Chiuso)",
+        "Pulsanti social: Instagram, Facebook, TikTok, WhatsApp",
+        "Pulsante rapido 'CHIAMA ORA' e 'INDICAZIONI STRADALI'"
+      ]
+    },
+    "admin_panel": {
+      "component_path": "/app/frontend/src/components/AdminPanel.js",
+      "features": [
+        "Accesso protetto da password (default: 'hermanos2026' con possibilità di cambio)",
+        "Gestione Piatti (CRUD: aggiungi piatto, modifica prezzo, descrizione, allergeni, tags, carica/rimuovi URL foto)",
+        "Gestione Categorie (riordina, attiva/disattiva, aggiungi nuova categoria)",
+        "Generatore QR Code stampabile con logo centrale HERMANOS e pulsante download PNG/SVG",
+        "Impostazioni locale (telefono WhatsApp, orari, messaggio di benvenuto, toggle 'Canti ammessi stasera')"
+      ]
+    }
+  },
+  "visual_enhancers": {
+    "decorative_lines": "Linee sinuose verde bosco (#264D3A) e dettagli oro antico (#C2955B) sottili 1px usate come divisori tra categorie ed elementi grafici ad arco",
+    "background_texture": "Sfumatura radiale sottile dal centro carbone #121417 al bordo nero profondo #08090A con micro-grain per eliminare la piattezza digitale",
+    "gold_glow": "box-shadow: 0 0 15px rgba(223, 190, 130, 0.15) su card selezionate e pulsante Prenota",
+    "ios_safe_area": "padding-bottom: env(safe-area-inset-bottom, 24px) integrato nella barra inferiore"
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL REQUIREMENT: Use pure React .js and .jsx files (this is a JS repository, not TSX).",
+    "CRITICAL USER CHOICE: Dish photo placeholders must be empty luxury frames (e.g. elegant charcoal container with thin gold border, geometric icon and subtle text 'In preparazione dallo Chef'). NEVER use random stock photos for the dishes unless the user uploads one via the admin panel.",
+    "The Hero splash section CAN and SHOULD use the grill photo provided in image_urls.hero_grill_splash with dark overlay (40-50%) to establish the carnivore atmosphere.",
+    "Implement the 5 items in the bottom bar exactly as requested: MENÙ (hamburger/list), CATEGORIE (grid, opens category sheet), PRENOTA (central larger circular gold button), RECENSIONI (star), INFO (info).",
+    "Implement the full interactive flows: search bar with instant filter, allergen filters, booking form generating prefilled WhatsApp message (wa.me/?text=...), interactive review submission, admin panel protected by password, and printable QR code generator.",
+    "Ensure all interactive components and buttons include distinct 'data-testid' attributes (e.g. data-testid='nav-item-menu', data-testid='dish-card-tomahawk', data-testid='btn-prenota-whatsapp', data-testid='admin-login-submit').",
+    "All copy must be in natural, vibrant, authentic Italian with warm Neapolitan/Campanian hospitality nuances ('Grill, Sapore & Convivialità a Giugliano', 'Canti Ammessi', 'I Taglieri dei Fratelli')."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "contrast": "Ensure all text on deep dark backgrounds uses high contrast ivory #F6F4EE and champagne gold #DFBE82. Never use low-contrast grey on grey.",
+    "spacing": "Generous spacing: use p-4 to p-6 inside cards and py-6 to py-8 for sections. Keep fixed bottom bar clearance with pb-28.",
+    "transitions": "Use specific CSS transitions (transition-colors, transition-transform duration-200), never transition: all.",
+    "toast": "Use Sonner for toasts (dish added, review submitted, admin saved, QR copied).",
+    "data_testids": "MANDATORY on all buttons, inputs, category pills, dish cards, modal triggers and nav items."
+  }
+}
