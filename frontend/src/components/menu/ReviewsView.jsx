@@ -1,5 +1,5 @@
 import { Star, ExternalLink } from "lucide-react";
-import { GoldDivider, GreenLines } from "./Ornaments";
+import { GoldDivider, GreenLines, GreenFlourish } from "./Ornaments";
 
 const FALLBACK = "https://www.google.com/search?q=Hermanos+Ristopub+%26+Grill+Giugliano+recensioni";
 
@@ -13,8 +13,9 @@ const Stars = ({ n = 5, size = "h-4 w-4" }) => (
 
 export const ReviewsView = ({ reviews, googleUrl }) => (
   <div className="mx-auto max-w-2xl px-5 pb-nav pt-[calc(2.5rem+env(safe-area-inset-top))]" data-testid="reviews-view">
-    <div className="text-center">
-      <div className="flex justify-center"><Stars size="h-6 w-6" /></div>
+    <div className="relative text-center">
+      <GreenFlourish className="absolute -top-6 left-0 h-40 w-full opacity-60" />
+      <div className="relative flex justify-center"><Stars size="h-6 w-6" /></div>
       <h1 className="mt-5 font-cinzel text-3xl font-semibold tracking-[0.08em] text-[#F6F4EE] sm:text-4xl">LE VOSTRE RECENSIONI</h1>
       <GreenLines className="mx-auto mt-3 h-6 w-56" />
       <p className="mx-auto mt-3 max-w-sm text-sm text-[#F6F4EE]/70">

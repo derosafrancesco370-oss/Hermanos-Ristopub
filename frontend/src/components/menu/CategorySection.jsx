@@ -1,5 +1,5 @@
 import { DishCard, DishRow } from "./DishCard";
-import { GreenLines } from "./Ornaments";
+import { GreenLines, GreenFlourish } from "./Ornaments";
 
 const groupBySection = (dishes) => {
   const groups = [];
@@ -13,7 +13,8 @@ const groupBySection = (dishes) => {
 
 export const CategorySection = ({ category, dishes, onOpen }) => (
   <section id={`cat-${category.id}`} data-cat-section={category.id} className="section-anchor pt-10" data-testid={`category-section-${category.id}`}>
-    <div className="mb-6">
+    <div className="relative mb-6">
+      <GreenFlourish className="absolute -top-6 right-0 h-20 w-1/2 opacity-50" />
       <h2 className="font-cinzel text-2xl font-semibold tracking-[0.08em] text-[#F6F4EE] sm:text-3xl">{category.name}</h2>
       <GreenLines className="mt-2 h-5 w-48" />
       {category.note && <p className="mt-2 text-sm italic text-[#DFBE82]/85">{category.note}</p>}

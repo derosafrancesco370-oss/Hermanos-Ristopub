@@ -15,6 +15,9 @@ User choices: nessun login clienti; segnaposto vuoti per foto mancanti; dolci se
 - Splash, barra fissa con safe area, pills con scroll-spy, sheet categorie, schede e dettaglio piatti, ricerca, prenotazione WhatsApp, recensioni, info/social/mappa, admin completo, QR PNG/stampa.
 - Testato: backend 15/15, frontend tutti i flussi (iteration_1). Corretti: nav cliccabile con drawer aperto, errore prenotazione visibile, prezzo in formato italiano nel form, prezzi negativi bloccati, sfumatura barra categorie.
 
+## Update (2026-11-22)
+- Logo in medaglione circolare con alone dorato (splash + info), foto copertina = facciata reale del locale, più linee verdi (splash, sezioni, recensioni, info), 3 recensioni reali a 5 stelle (Aniello Barretta, Maria Esposito, Pasquale Zeno) inserite nel DB.
+
 ## Backlog
 - P0: inserire indirizzo, orari, link recensioni Google, foto piatti/locale (da admin).
 - P1: pulizia file immagine non più usati; categoria VINI quando disponibile.

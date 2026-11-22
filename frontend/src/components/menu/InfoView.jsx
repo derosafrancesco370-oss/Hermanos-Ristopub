@@ -1,6 +1,6 @@
 import { FaInstagram, FaFacebookF, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { MapPin, Clock, Phone, Navigation } from "lucide-react";
-import { Logo, GoldDivider, GreenLines } from "./Ornaments";
+import { LogoMedallion, GoldDivider, GreenLines, GreenFlourish } from "./Ornaments";
 
 const Social = ({ href, Icon, label, testid }) =>
   href ? (
@@ -31,8 +31,9 @@ export const InfoView = ({ s }) => {
   const mapsLink = s.maps_url || (s.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}` : "");
   return (
     <div className="mx-auto max-w-2xl px-5 pb-nav pt-[calc(2.5rem+env(safe-area-inset-top))]" data-testid="info-view">
-      <div className="flex flex-col items-center text-center">
-        <Logo className="h-24 w-24 rounded-xl" />
+      <div className="relative flex flex-col items-center text-center">
+        <GreenFlourish className="absolute left-0 top-4 h-32 w-full opacity-60" />
+        <LogoMedallion size="h-28 w-28" className="mt-2" />
         <h1 className="mt-4 font-cinzel text-2xl font-semibold tracking-[0.1em] text-[#F6F4EE]">HERMANOS RISTOPUB &amp; GRILL</h1>
         <p className="mt-1 text-xs uppercase tracking-[0.3em] text-[#A2A7AD]">Giugliano in Campania (NA)</p>
         <GreenLines className="mt-3 h-6 w-56" />

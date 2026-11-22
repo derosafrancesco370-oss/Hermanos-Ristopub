@@ -1,5 +1,5 @@
 import { Flame, Beer, Music } from "lucide-react";
-import { Logo, GreenLines } from "./Ornaments";
+import { LogoMedallion, GreenLines, GreenFlourish } from "./Ornaments";
 import { imgUrl } from "@/lib/api";
 
 const BADGES = [
@@ -12,14 +12,16 @@ export const Splash = ({ heroImage, onEnter }) => (
   <section data-testid="splash-screen" className="relative flex min-h-[100svh] flex-col overflow-hidden">
     <img
       src={imgUrl(heroImage) || "/assets/hero.webp"}
-      alt="Carne alla brace"
+      alt="Il locale Hermanos Ristopub & Grill"
       className="absolute inset-0 h-full w-full object-cover"
       fetchpriority="high"
     />
-    <div className="absolute inset-0 bg-gradient-to-b from-[#08090A]/85 via-[#08090A]/55 to-[#08090A]" />
+    <div className="absolute inset-0 bg-gradient-to-b from-[#08090A]/80 via-[#08090A]/45 to-[#08090A]" />
+    <GreenFlourish className="absolute left-0 top-[18%] h-44 w-full opacity-80" />
+    <GreenFlourish flip className="absolute bottom-[26%] left-0 h-40 w-full opacity-60" />
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(8,9,10,0.75)_100%)]" />
     <div className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center px-6 pb-nav pt-[calc(2rem+env(safe-area-inset-top))] text-center">
-      <Logo className="hm-rise h-36 w-36 rounded-2xl shadow-[0_0_60px_rgba(223,190,130,0.15)] sm:h-44 sm:w-44" />
+      <LogoMedallion className="hm-rise mt-4" size="h-40 w-40 sm:h-48 sm:w-48" />
       <p className="hm-rise mt-6 font-cinzel text-xs tracking-[0.4em] text-[#DFBE82]/80" style={{ animationDelay: "120ms" }}>
         GIUGLIANO IN CAMPANIA
       </p>
@@ -28,6 +30,7 @@ export const Splash = ({ heroImage, onEnter }) => (
         <span className="mt-1 block text-lg tracking-[0.3em] text-[#F6F4EE] sm:text-xl">RISTOPUB &amp; GRILL</span>
       </h1>
       <GreenLines className="hm-rise mt-5 h-8 w-64" />
+      <GreenLines className="-mt-3 h-6 w-48 opacity-80" />
       <p className="hm-rise mt-4 font-display text-xl italic text-[#F6F4EE]/90 sm:text-2xl" style={{ animationDelay: "320ms" }}>
         Grill, Sapore &amp; Convivialità a Giugliano
       </p>

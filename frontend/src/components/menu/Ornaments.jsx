@@ -7,6 +7,25 @@ export const GreenLines = ({ className = "" }) => (
   </svg>
 );
 
+export const GreenFlourish = ({ className = "", flip = false }) => (
+  <svg viewBox="0 0 400 220" preserveAspectRatio="none" fill="none" aria-hidden="true"
+    className={`hm-draw pointer-events-none ${flip ? "-scale-x-100" : ""} ${className}`}>
+    <path d="M-10 40 C 80 -10, 160 120, 260 60 S 380 10, 420 70" stroke="#2f6048" strokeWidth="1.2" />
+    <path d="M-10 70 C 90 20, 150 150, 250 90 S 370 40, 420 100" stroke="#264D3A" strokeWidth="0.9" />
+    <path d="M-10 105 C 100 60, 170 180, 270 120 S 380 70, 420 135" stroke="#1E382B" strokeWidth="0.8" />
+    <path d="M-10 150 C 110 100, 180 215, 290 160 S 390 110, 420 175" stroke="#2f6048" strokeWidth="0.6" opacity="0.7" />
+  </svg>
+);
+
+export const LogoMedallion = ({ size = "h-40 w-40", className = "" }) => (
+  <div className={`relative ${className}`}>
+    <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(223,190,130,0.45)_0%,rgba(223,190,130,0.12)_45%,transparent_70%)] blur-xl" aria-hidden="true" />
+    <div className={`relative ${size} overflow-hidden rounded-full border border-[#DFBE82]/60 bg-[#0b0b0c] shadow-[0_0_50px_rgba(223,190,130,0.35),inset_0_0_25px_rgba(0,0,0,0.8)]`} data-testid="logo-medallion">
+      <Logo className="h-full w-full scale-[0.92]" />
+    </div>
+  </div>
+);
+
 export const GoldDivider = ({ className = "" }) => (
   <div className={`flex items-center gap-3 ${className}`} aria-hidden="true">
     <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#DFBE82]/50" />
