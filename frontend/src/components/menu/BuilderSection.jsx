@@ -60,7 +60,7 @@ export const BuilderSection = ({ category, groups }) => {
   const baseOpt = category.base_options?.find((b) => b.label === base);
   const lines = [
     ...(baseOpt ? [{ key: "base", label: baseOpt.label, price: baseOpt.price }] : []),
-    ...all.filter((d) => picked.includes(d.id)).map((d) => ({ key: d.id, label: d.section ? `${d.name} · ${d.section}` : d.name, price: d.price || 0 })),
+    ...all.filter((d) => picked.includes(d.id)).map((d) => ({ key: d.id, label: d.name, price: d.price || 0 })),
   ];
   const total = lines.reduce((s, l) => s + Number(l.price || 0), 0);
   const tid = `builder-${slug(category.name)}`;
