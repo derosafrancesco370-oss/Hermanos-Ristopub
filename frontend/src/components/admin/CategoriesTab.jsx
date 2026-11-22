@@ -4,25 +4,30 @@ import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, EyeOff } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { adminApi, errMsg, slug } from "@/lib/api";
-import { F, inputCls } from "./DishForm";
+import { F, inputCls, Variants } from "./DishForm";
 
-const EMPTY = { name: "", note: "", layout: "cards", visible: true };
+const EMPTY = { name: "", note: "", layout: "cards", visible: true, builder: false, base_options: [] };
 
 const CategoryDialog = ({ cat, open, onClose, onSaved }) => {
   const [f, setF] = useState(EMPTY);
   const [prev, setPrev] = useState(null);
   if (open && prev !== (cat || "new")) {
     setPrev(cat || "new");
-    setF(cat ? { name: cat.name, note: cat.note, layout: cat.layout, visible: cat.visible !== false } : EMPTY);
+    setF(cat ? { name: cat.name, note: cat.note, layout: cat.layout, visible: cat.visible !== false, builder: !!cat.builder,
+      base_options: (cat.base_options || []).map((b) => ({ label: b.label, price: Number(b.price).toFixed(2).replace(".", ",") })) } : EMPTY);
   }
   if (!open && prev) setPrev(null);
 
   const save = async (e) => {
     e.preventDefault();
     if (!f.name.trim()) return toast.error("Inserisci il nome");
+    const base_options = f.base_options.filter((b) => b.label.trim())
+      .map((b) => ({ label: b.label.trim(), price: Number(String(b.price).replace(",", ".")) }));
+    if (base_options.some((b) => Number.isNaN(b.price))) return toast.error("Controlla i prezzi delle basi");
+    const body = { ...f, base_options };
     try {
-      if (cat) await adminApi.put(`/admin/categories/${cat.id}`, f);
-      else await adminApi.post("/admin/categories", f);
+      if (cat) await adminApi.put(`/admin/categories/${cat.id}`, body);
+      else await adminApi.post("/admin/categories", body);
       toast.success("Categoria salvata");
       onSaved();
     } catch (err) { toast.error(errMsg(err)); }
@@ -48,6 +53,15 @@ const CategoryDialog = ({ cat, open, onClose, onSaved }) => {
             <span className="text-sm">Visibile nel menù</span>
             <Switch checked={f.visible} onCheckedChange={(v) => setF({ ...f, visible: v })} data-testid="category-form-visible" />
           </div>
+          <div className="flex items-center justify-between rounded-lg border border-[#DFBE82]/15 px-3 py-2.5">
+            <span className="text-sm">"Componi tu": voci selezionabili con totale</span>
+            <Switch checked={f.builder} onCheckedChange={(v) => setF({ ...f, builder: v })} data-testid="category-form-builder" />
+          </div>
+          {f.builder && (
+            <F label="Basi da scegliere (es. Panino 1,50)">
+              <Variants value={f.base_options} onChange={(v) => setF({ ...f, base_options: v })} />
+            </F>
+          )}
           <div className="flex justify-end gap-3">
             <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-[#A2A7AD]">Annulla</button>
             <button type="submit" data-testid="category-form-save" className="rounded-full bg-[#DFBE82] px-6 py-2.5 text-sm font-bold text-[#08090A]">Salva</button>

@@ -51,7 +51,7 @@ const Chips = ({ options, selected, onToggle, testid }) => (
   </div>
 );
 
-const Variants = ({ value, onChange }) => (
+export const Variants = ({ value, onChange }) => (
   <div className="space-y-2">
     {value.map((v, i) => (
       <div key={i} className="flex gap-2">

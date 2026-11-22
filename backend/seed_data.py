@@ -69,7 +69,7 @@ SEED = [
         d("Pulled Balls", 6.00, "Sfere croccanti dal cuore tenero di pulled pork impanate con cornflakes", "3 pz"),
         d("Tris di Polpette Hermanos", 8.50, "Tre irresistibili varianti: fritta, al ragù e alla genovese. Tre sapori della tradizione, tutti da gustare"),
     ]},
-    {"name": "Componi le tue Patatine", "layout": "list", "note": "", "dishes": [
+    {"name": "Componi le tue Patatine", "layout": "list", "note": "", "builder": True, "dishes": [
         d("Fritta stick fresca", 5.00, section="Patata"), d("Al forno", 6.00, section="Patata"),
         d("Dolce fritta", 7.00, section="Patata", frozen=True),
         d("Porchetta", 3.00, section="Carne"), d("Salsiccia", 3.00, section="Carne"), d("Pulled", 3.00, section="Carne"),
@@ -98,7 +98,8 @@ SEED = [
         d("Polpettine Fritte", 12.00, "Con contorno a scelta"),
         d("Contorno al piatto", 8.00),
     ]},
-    {"name": "Componi Tu", "layout": "list", "note": "Panino +1,50 · Cozzetto +2,50", "dishes": componi_items()},
+    {"name": "Componi Tu", "layout": "list", "note": "Panino +1,50 · Cozzetto +2,50", "builder": True,
+     "base_options": [{"label": "Panino", "price": 1.50}, {"label": "Cozzetto", "price": 2.50}], "dishes": componi_items()},
     {"name": "Burger & Panini", "layout": "cards", "note": "Panino o Cozzetto (+2,00)", "dishes": [
         d("Fuego 2.0", 12.50, "Bandidos, bacon, fonduta di sottiletta, cipolla caramellata e crema Hot Hermanos", ingredients=ing("Bandidos, bacon, fonduta di sottiletta, cipolla caramellata, crema Hot Hermanos")),
         d("El Muchacho", 12.00, "Hamburgher di scottona, bacon, fonduta di cheddar e patatine", ingredients=ing("Hamburgher di scottona, bacon, fonduta di cheddar, patatine")),

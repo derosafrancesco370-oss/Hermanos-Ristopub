@@ -87,6 +87,8 @@ class CategoryIn(BaseModel):
     note: str = ""
     layout: str = Field("cards", pattern="^(cards|list)$")
     visible: bool = True
+    builder: bool = False
+    base_options: List[Variant] = []
 
 
 class Category(CategoryIn):
@@ -413,7 +415,8 @@ async def seed_menu():
     if await db.categories.count_documents({}) > 0:
         return
     for ci, cat in enumerate(SEED):
-        c = Category(name=cat["name"], note=cat["note"], layout=cat["layout"], order=ci)
+        c = Category(name=cat["name"], note=cat["note"], layout=cat["layout"], order=ci,
+                     builder=cat.get("builder", False), base_options=cat.get("base_options", []))
         await db.categories.insert_one(c.model_dump())
         docs = [Dish(category_id=c.id, order=di, **dish).model_dump() for di, dish in enumerate(cat["dishes"])]
         await db.dishes.insert_many(docs)

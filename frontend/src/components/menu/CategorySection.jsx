@@ -1,5 +1,6 @@
 import { DishCard, DishRow } from "./DishCard";
 import { GreenLines, GreenFlourish } from "./Ornaments";
+import { BuilderSection } from "./BuilderSection";
 
 const groupBySection = (dishes) => {
   const groups = [];
@@ -19,7 +20,8 @@ export const CategorySection = ({ category, dishes, onOpen }) => (
       <GreenLines className="mt-2 h-5 w-48" />
       {category.note && <p className="mt-2 text-sm italic text-[#DFBE82]/85">{category.note}</p>}
     </div>
-    {groupBySection(dishes).map((g, gi) => (
+    {category.builder && <BuilderSection category={category} groups={groupBySection(dishes)} />}
+    {!category.builder && groupBySection(dishes).map((g, gi) => (
       <div key={`${g.section}-${gi}`} className="mb-8">
         {g.section && (
           <h3 className="mb-3 flex items-center gap-3 font-cinzel text-xs font-semibold tracking-[0.28em] text-[#DFBE82]">
@@ -38,6 +40,6 @@ export const CategorySection = ({ category, dishes, onOpen }) => (
         )}
       </div>
     ))}
-    {dishes.some((d) => d.frozen) && <p className="-mt-4 mb-4 text-xs italic text-[#A2A7AD]">* Prodotto surgelato</p>}
+    {dishes.some((d) => d.frozen) && <p className="mb-4 mt-2 text-xs italic text-[#A2A7AD]">* Prodotto surgelato</p>}
   </section>
 );

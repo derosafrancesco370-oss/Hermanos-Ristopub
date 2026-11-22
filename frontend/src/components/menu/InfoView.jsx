@@ -68,11 +68,11 @@ export const InfoView = ({ s }) => {
           {s.hours ? <p className="whitespace-pre-line">{s.hours}</p> : <p className="text-[#A2A7AD]">Orari in arrivo</p>}
         </Block>
       </div>
-      {s.address && (
+      {(s.address || s.maps_url) && (
         <div className="mt-2 overflow-hidden rounded-2xl border border-[#DFBE82]/20" data-testid="info-map">
           <iframe
             title="Mappa Hermanos"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(s.address)}&output=embed`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(s.address || "Hermanos Pub & Grill, Giugliano in Campania")}&output=embed`}
             className="h-64 w-full grayscale-[60%] invert-[0.9] hue-rotate-180"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
