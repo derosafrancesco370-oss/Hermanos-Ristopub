@@ -102,7 +102,7 @@ export const CategoriesTab = ({ categories, dishes, reload }) => {
             <span className="w-7 text-center font-cinzel text-xs text-[#DFBE82]/60">{String(i + 1).padStart(2, "0")}</span>
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 font-display">{c.name} {c.visible === false && <EyeOff className="h-3.5 w-3.5 text-[#A2A7AD]" />}</p>
-              <p className="text-xs text-[#A2A7AD]">{count(c.id)} voci · {c.layout === "list" ? "lista" : "schede"}{c.note ? ` · ${c.note}` : ""}</p>
+              <p className="text-xs text-[#A2A7AD]">{count(c.id)} voci · {c.layout === "list" ? "lista" : "schede"}{c.builder ? ` · Componi tu${c.base_options?.length ? ` (basi: ${c.base_options.map((b) => b.label).join(", ")})` : ""}` : ""}{c.note ? ` · ${c.note}` : ""}</p>
             </div>
             <div className="flex gap-1.5">
               <button type="button" disabled={i === 0} onClick={() => move(i, -1)} data-testid={`admin-category-up-${i}`} className="rounded-lg border border-[#DFBE82]/20 p-2 text-[#DFBE82] disabled:opacity-25" aria-label="Sposta su"><ArrowUp className="h-4 w-4" /></button>

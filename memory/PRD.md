@@ -18,6 +18,9 @@ User choices: nessun login clienti; segnaposto vuoti per foto mancanti; dolci se
 ## Update (2026-11-22)
 - Logo in medaglione circolare con alone dorato (splash + info), foto copertina = facciata reale del locale, più linee verdi (splash, sezioni, recensioni, info), 3 recensioni reali a 5 stelle (Aniello Barretta, Maria Esposito, Pasquale Zeno) inserite nel DB.
 
+- Sezioni "Componi Tu" e "Componi le tue Patatine" interattive: base a scelta singola (Panino/Cozzetto; Fritta/Forno/Dolce), aggiunte selezionabili, riepilogo fisso con lista e totale. Configurabile in admin (switch "Componi tu" + basi).
+- Orari, link Google Maps e link recensioni Google inseriti nelle impostazioni.
+
 ## Backlog
 - P0: inserire indirizzo, orari, link recensioni Google, foto piatti/locale (da admin).
 - P1: pulizia file immagine non più usati; categoria VINI quando disponibile.

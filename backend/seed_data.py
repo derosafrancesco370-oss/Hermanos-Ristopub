@@ -69,9 +69,8 @@ SEED = [
         d("Pulled Balls", 6.00, "Sfere croccanti dal cuore tenero di pulled pork impanate con cornflakes", "3 pz"),
         d("Tris di Polpette Hermanos", 8.50, "Tre irresistibili varianti: fritta, al ragù e alla genovese. Tre sapori della tradizione, tutti da gustare"),
     ]},
-    {"name": "Componi le tue Patatine", "layout": "list", "note": "", "builder": True, "dishes": [
-        d("Fritta stick fresca", 5.00, section="Patata"), d("Al forno", 6.00, section="Patata"),
-        d("Dolce fritta", 7.00, section="Patata", frozen=True),
+    {"name": "Componi le tue Patatine", "layout": "list", "note": "", "builder": True,
+     "base_options": [{"label": "Fritta stick fresca", "price": 5.00}, {"label": "Al forno", "price": 6.00}, {"label": "Dolce fritta*", "price": 7.00}], "dishes": [
         d("Porchetta", 3.00, section="Carne"), d("Salsiccia", 3.00, section="Carne"), d("Pulled", 3.00, section="Carne"),
         d("Polpettine", 3.00, section="Carne"), d("Cheesesteak", 3.00, section="Carne"),
         d("Wurstel / Bacon / Mortadella", 2.00, section="Carne"),

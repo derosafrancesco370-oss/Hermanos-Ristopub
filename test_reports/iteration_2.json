@@ -1,0 +1,32 @@
+{
+  "summary": "Iteration 2: tested the new builder sections ('Componi le tue Patatine', 'Componi Tu') and the new settings and reviews data. Backend: 21/21 pytest pass (15 old tests + 6 new in test_builder_settings.py). The new tests cover builder flags and base_options in the seed, create/update/delete of a TEST_ builder category, rejection of a negative base price (422), hours/maps_url/google_review_url, and the 3 seeded reviews. One old test hit a network connect timeout once, then passed on rerun. Frontend at mobile 390x844: both builders render; tapping an option toggles aria-pressed and the checkbox and never opens a dialog (0 dialogs). Componi Tu bases Panino and Cozzetto work as a single choice, and tapping the selected base again clears it. Componi Tu total: Panino + Hamburgher di scottona + Provola di Agerola + Friarielli = € 11,50; unticking the hamburger gives € 5,50; Svuota clears everything. Patatine total: Fritta stick fresca + Porchetta + Nutella = € 10,00. The summary card is sticky: bottom at y=756 vs nav top at 767, so it never sits under the nav, and it keeps its position while scrolling inside the section. The scroll-spy pill follows real wheel scrolling through both builders. A non-builder dish card still opens the detail drawer. Info: all 7 hours lines are correct, the 'Indicazioni stradali' link is the exact maps.google.com place URL, and the map iframe is present. Reviews: the LASCIA UNA RECENSIONE href starts with the required Google search URL, and the 3 real reviews come from the API and are rendered. Admin: the Componi Tu edit dialog shows the builder switch on with Panino 1,50 and Cozzetto 2,50; saving unchanged kept them (checked via the API). The Patatine builder switch is also on. A TEST_Builder UI category with base Piadina 3,25 was created through the UI, checked in the API, and deleted.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BuilderSection (Componi le tue Patatine)", "issue": "The 'Patata' group is multi-select, so a user can pick Fritta stick fresca + Al forno + Dolce fritta and get a summed total (€ 16,00 with two potatoes). The potato is really the base, so it should be single-choice (radio), like the Componi Tu bases. Product/business decision for the main agent.", "selector": "[data-testid^=builder-componi-le-tue-patatine-item-patata-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Builder summary card (mobile)", "issues": ["Line prices can wrap: '€ 6,00' breaks onto two lines next to the long label 'Hamburgher di scottona · Carne e Salumi'. Add whitespace-nowrap to the price span in Summary.", "With 4 or more lines the sticky card takes about 30% of the viewport (y 504–756), leaving little room to browse the options. Consider a collapsible or compact mode."]},
+      {"screen": "Info map", "issues": ["settings.address is empty, so the iframe embeds a generic query ('Hermanos Pub & Grill, Giugliano in Campania') rather than the exact place in maps_url. The INDIRIZZO block still says 'indirizzo completo in arrivo'. Fill in the address or embed from the place's coordinates."]},
+      {"screen": "Admin Categorie list", "issues": ["Rows do not say whether a category is a builder. Patatine just shows '17 voci · lista'. The Componi Tu bases are visible only because the note text repeats them; a new builder with base_options showed '0 voci · schede'. Consider a 'Componi tu' badge and listing base_options in the row."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_hermanos_api.py", "/app/backend/tests/test_builder_settings.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Decide whether the Patatine 'Patata' group should be single-choice (model it as base_options, or add a per-section single-select flag)",
+    "Add whitespace-nowrap to the price span in the builder Summary list",
+    "Optional: set settings.address so the map embed and address block show the real location; show a builder badge in the admin category rows"
+  ],
+  "critical_code_review_comments": [
+    "BuilderSection: a base is identified by its label (base === b.label). Duplicate base labels would both highlight. Use the index or an id instead.",
+    "BuilderSection: selection state is local and is lost when the user switches to the Info or Reviews view, if MenuApp unmounts the menu. Acceptable, but consider lifting the state or saving it to sessionStorage.",
+    "useScrollSpy sorts only the entries that changed in each callback, not every visible section. It works with real scrolling, but programmatic jumps (scrollIntoView) can leave the wrong pill active for a moment."
+  ],
+  "updated_files": ["/app/backend/tests/test_builder_settings.py"],
+  "success_rate": {"backend": "100%", "frontend": "100% of requested flows (1 UX question, 3 design nits)"},
+  "seed_data_creation": "None. Two TEST_ categories were created and deleted: TEST_Builder via the API (inside the test, finally block) and TEST_Builder UI via the admin UI. The menu has no TEST_ categories left. Settings and reviews were not modified. Componi Tu was saved unchanged, and its base_options are still Panino 1,5 and Cozzetto 2,5.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Builder test ids: builder-<catslug>, -base-<slug>, -item-<sectionslug>-<itemslug>, -summary, -summary-total, -summary-reset. Admin: admin-tab-categories, admin-category-edit-<slug>, category-form-builder (Radix switch, data-state), variant-label-N, variant-price-N, variant-add, category-form-save. Review author names are CSS-uppercased, so inner_text returns uppercase; use textContent or the API. Use real mouse.wheel scrolling when checking the scroll-spy."
+}

@@ -35,10 +35,10 @@ const Summary = ({ lines, total, onReset, testid }) => (
       <p className="mt-2 text-sm text-[#A2A7AD]">Tocca gli ingredienti per comporre: qui vedrai la lista e il totale.</p>
     ) : (
       <>
-        <ul className="mt-3 max-h-40 space-y-1 overflow-y-auto pr-1 text-sm">
+        <ul className="mt-3 max-h-24 space-y-1 overflow-y-auto pr-1 text-sm">
           {lines.map((l) => (
             <li key={l.key} className="flex justify-between gap-3 text-[#F6F4EE]/85">
-              <span>{l.label}</span><span className="text-[#F6F4EE]/60">{formatPrice(l.price)}</span>
+              <span>{l.label}</span><span className="whitespace-nowrap text-[#F6F4EE]/60">{formatPrice(l.price)}</span>
             </li>
           ))}
         </ul>
@@ -69,8 +69,8 @@ export const BuilderSection = ({ category, groups }) => {
     <div data-testid={tid}>
       {category.base_options?.length > 0 && (
         <div className="mb-8">
-          <h3 className="mb-3 font-cinzel text-xs font-semibold tracking-[0.28em] text-[#DFBE82]">SCEGLI LA BASE</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <h3 className="mb-3 font-cinzel text-xs font-semibold tracking-[0.28em] text-[#DFBE82]">SCEGLI LA BASE (UNA)</h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {category.base_options.map((b) => {
               const on = base === b.label;
               return (
