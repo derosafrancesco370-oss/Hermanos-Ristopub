@@ -5,7 +5,7 @@ import { imgUrl } from "@/lib/api";
 const BADGES = [
   { label: "CARNE ALLA BRACE", Icon: Flame },
   { label: "BURGER & CRAFT BEER", Icon: Beer },
-  { label: "CANTI AMMESSI", Icon: Music },
+  { label: "MUSICA", Icon: Music },
 ];
 
 export const Splash = ({ heroImage, onEnter }) => (
